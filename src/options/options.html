@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danish Vocabulary Reader — Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🇩🇰 Danish Vocabulary Reader — Options</h1>
+
+    <!-- A. Data Status -->
+    <section class="card">
+      <h2>A. Data Status</h2>
+      <div id="data-status" class="data-grid">
+        <div class="data-row"><span>vocab_index entries</span><span id="ds-vi">—</span></div>
+        <div class="data-row"><span>vocab_detail entries</span><span id="ds-vd">—</span></div>
+        <div class="data-row"><span>extra_vocab entries</span><span id="ds-ev">—</span></div>
+        <div class="data-row"><span>user_mastery snapshot</span><span id="ds-um">—</span></div>
+        <div class="data-row"><span>Build timestamp</span><span id="ds-ts">—</span></div>
+      </div>
+    </section>
+
+    <!-- B. Google Sheet Sync -->
+    <section class="card">
+      <h2>B. Google Sheet Sync</h2>
+      <p class="help-text">
+        Create a Google Sheet named <strong>Danish Vocabulary Extension Sync</strong> with tabs:
+        <code>selected_vocab</code>, <code>oov_vocab</code>, <code>web_actions</code>,
+        <code>mastery_snapshot</code>, <code>sync_meta</code>. Paste the spreadsheet ID below.
+      </p>
+      <p class="help-text warning">
+        ⚠️ Only word-level vocabulary data is synced. Do not enable context syncing for private pages.
+      </p>
+
+      <div id="oauth-status-box" class="status-box status-warn">
+        <strong>Google OAuth status:</strong> <span id="oauth-status">Checking…</span>
+      </div>
+
+      <div class="field-row">
+        <label for="spreadsheet-id">Spreadsheet ID</label>
+        <input type="text" id="spreadsheet-id" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms">
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-save-sheet-id" class="btn btn-primary">Save Spreadsheet ID</button>
+        <button id="btn-test-google" class="btn btn-secondary">Test Google Login</button>
+        <button id="btn-test-sheet-read" class="btn btn-secondary">Test Sheet Read</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-pull-sheet" class="btn btn-secondary">Pull from Google Sheet</button>
+        <button id="btn-push-sheet" class="btn btn-secondary">Push to Google Sheet</button>
+        <button id="btn-full-sync" class="btn btn-primary">Full Sync</button>
+      </div>
+
+      <label class="toggle-row">
+        <span>Auto-sync on word mark/unmark</span>
+        <input type="checkbox" id="toggle-auto-sync">
+      </label>
+
+      <div id="google-msg" class="msg-area" style="display:none"></div>
+    </section>
+
+    <!-- C. Anki Sync -->
+    <section class="card">
+      <h2>C. Anki Sync</h2>
+      <p class="help-text">Uses AnkiConnect on your local machine. Anki must be open. Tag-only writes — no scheduling changes.</p>
+
+      <div class="field-row">
+        <label for="anki-url">AnkiConnect URL</label>
+        <input type="text" id="anki-url" value="http://127.0.0.1:8765">
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-save-anki-url" class="btn btn-secondary">Save URL</button>
+        <button id="btn-test-anki" class="btn btn-secondary">Test Connection</button>
+        <button id="btn-pull-mastery" class="btn btn-secondary">Pull Mastery Snapshot</button>
+        <button id="btn-apply-tags" class="btn btn-secondary">Apply Tags</button>
+      </div>
+
+      <div id="anki-msg" class="msg-area" style="display:none"></div>
+    </section>
+
+    <!-- D. Privacy -->
+    <section class="card">
+      <h2>D. Privacy</h2>
+
+      <label class="toggle-row">
+        <span>Store page title with actions</span>
+        <input type="checkbox" id="toggle-page-title">
+      </label>
+      <label class="toggle-row">
+        <span>Store page domain with actions</span>
+        <input type="checkbox" id="toggle-page-domain">
+      </label>
+      <label class="toggle-row">
+        <span>Store context sentence</span>
+        <input type="checkbox" id="toggle-context">
+        <small class="muted">(off by default)</small>
+      </label>
+
+      <div class="btn-row danger-zone">
+        <button id="btn-clear-selected" class="btn btn-danger">Clear selected vocab</button>
+        <button id="btn-clear-oov" class="btn btn-danger">Clear OOV vocab</button>
+        <button id="btn-clear-actions" class="btn btn-danger">Clear web actions</button>
+        <button id="btn-reset-all" class="btn btn-danger-strong">Reset ALL settings</button>
+      </div>
+
+      <div id="privacy-msg" class="msg-area" style="display:none"></div>
+    </section>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "da-vocab-ext",
+  "version": "0.1.0",
+  "description": "Danish Vocabulary Reader — Chrome Extension",
+  "scripts": {
+    "build:data": "python3 scripts/build_data.py",
+    "validate": "python3 scripts/validate_extension.py",
+    "smoke:data": "python3 scripts/smoke_test_data.py",
+    "package": "bash scripts/package_extension.sh",
+    "icons": "python3 scripts/generate_icons.py",
+    "sheet:templates": "python3 scripts/export_sheet_template_csv.py"
+  },
+  "private": true
+}

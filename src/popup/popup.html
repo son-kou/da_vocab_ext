@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danish Vocabulary Reader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-wrap">
+    <header class="popup-header">
+      <span class="popup-title">🇩🇰 Danish Vocab</span>
+      <span id="status-badge" class="badge badge-off">OFF</span>
+    </header>
+
+    <div class="popup-section page-info">
+      <div id="page-status" class="info-row">
+        <span class="info-label">Page</span>
+        <span id="page-status-val" class="info-val">Checking…</span>
+      </div>
+    </div>
+
+    <div class="popup-section actions">
+      <button id="btn-enable" class="btn btn-primary">Enable on this page</button>
+      <button id="btn-disable" class="btn btn-secondary" style="display:none">Disable on this page</button>
+      <button id="btn-rescan" class="btn btn-ghost" style="display:none">Rescan page</button>
+    </div>
+
+    <div id="stats-section" class="popup-section stats" style="display:none">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-words">0</span>
+          <span class="stat-lbl">Words</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-lemmas">0</span>
+          <span class="stat-lbl">Lemmas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-selected">0</span>
+          <span class="stat-lbl">未掌握</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-oov">0</span>
+          <span class="stat-lbl">OOV</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-section toggles">
+      <label class="toggle-row">
+        <span>Show OOV words</span>
+        <input type="checkbox" id="toggle-oov" checked>
+      </label>
+      <label class="toggle-row">
+        <span>Show mastered</span>
+        <input type="checkbox" id="toggle-mastered">
+      </label>
+    </div>
+
+    <div class="popup-section quick-actions">
+      <button id="btn-export" class="btn btn-ghost">Export vocab JSON</button>
+      <button id="btn-sync-google" class="btn btn-ghost">Sync to Google Sheet</button>
+      <button id="btn-test-anki" class="btn btn-ghost">Test AnkiConnect</button>
+    </div>
+
+    <div id="message-area" class="popup-message" style="display:none"></div>
+
+    <footer class="popup-footer">
+      <a href="#" id="link-options">Options</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

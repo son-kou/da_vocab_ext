@@ -1,0 +1,320 @@
+/* Danish Vocabulary Reader — content styles */
+
+/* ── Word spans ──────────────────────────────────────────────────────────── */
+
+.dvr-word {
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.15s, outline 0.1s;
+}
+
+/* Main vocab — subtle underline only */
+.dvr-word-main {
+  border-bottom: 1px dotted rgba(59, 130, 246, 0.5);
+}
+
+/* Morphology-resolved — same as main */
+.dvr-word-morph {
+  border-bottom: 1px dotted rgba(59, 130, 246, 0.5);
+}
+
+/* OOV — amber dotted underline */
+.dvr-word-oov {
+  border-bottom: 2px dotted rgba(217, 119, 6, 0.7);
+}
+
+/* Proper noun — muted dotted */
+.dvr-word-proper {
+  border-bottom: 1px dotted rgba(107, 114, 128, 0.5);
+}
+
+/* Selected / 未掌握 — warm amber highlight */
+.dvr-word-selected {
+  background-color: rgba(251, 191, 36, 0.3) !important;
+  border-bottom: 2px solid rgba(217, 119, 6, 0.8) !important;
+  border-radius: 3px;
+}
+
+/* Mastered — subtle teal underline */
+.dvr-word-mastered {
+  border-bottom: 1px solid rgba(20, 184, 166, 0.4);
+  opacity: 0.85;
+}
+
+/* Card open — outline */
+.dvr-word-card-open {
+  outline: 2px solid rgba(59, 130, 246, 0.6);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+/* Hover */
+.dvr-word:hover {
+  background-color: rgba(59, 130, 246, 0.12);
+}
+
+/* ── Meaning card ─────────────────────────────────────────────────────────── */
+
+.dvr-card {
+  position: absolute;
+  z-index: 2147483647;
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  background: #fff;
+  color: #1a1a1a;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  animation: dvr-card-in 0.12s ease-out;
+}
+
+@keyframes dvr-card-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card {
+    background: #1e2028;
+    color: #e8e9ed;
+    border-color: #3a3d47;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+}
+
+/* Header */
+.dvr-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 36px 10px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  flex-wrap: wrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-header { border-bottom-color: #3a3d47; }
+}
+
+.dvr-card-lemma {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-lemma { color: #f9fafb; }
+}
+
+.dvr-card-surface {
+  font-size: 12px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Badges */
+.dvr-card-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.dvr-badge-main {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.dvr-badge-oov {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.dvr-badge-extra {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.dvr-badge-proper {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-badge-main  { background: #1e3a5f; color: #93c5fd; }
+  .dvr-badge-oov   { background: #451a03; color: #fcd34d; }
+  .dvr-badge-extra { background: #064e3b; color: #6ee7b7; }
+  .dvr-badge-proper{ background: #374151; color: #d1d5db; }
+}
+
+/* Close button */
+.dvr-card-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.dvr-card-close:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-close:hover { background: #374151; color: #e5e7eb; }
+}
+
+/* Body */
+.dvr-card-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dvr-card-pos {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dvr-card-zh {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111827;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-zh { color: #f3f4f6; }
+}
+
+.dvr-card-en {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-en { color: #9ca3af; }
+}
+
+.dvr-card-rank {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.dvr-card-mastery {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  background: #d1fae5;
+  color: #065f46;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+.dvr-card-example {
+  font-size: 12px;
+  color: #6b7280;
+  font-style: italic;
+  border-left: 2px solid #e5e7eb;
+  padding-left: 8px;
+  margin-top: 4px;
+}
+
+/* Footer */
+.dvr-card-footer {
+  padding: 10px 14px 12px;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-footer { border-top-color: #3a3d47; }
+}
+
+/* Toggle button */
+.dvr-card-toggle-btn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.dvr-card-toggle-btn:hover {
+  border-color: #fbbf24;
+  background: #fef9c3;
+  color: #92400e;
+}
+
+.dvr-card-toggle-btn.dvr-btn-selected {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-toggle-btn { background: #2d3748; border-color: #4a5568; color: #e2e8f0; }
+  .dvr-card-toggle-btn:hover { border-color: #fbbf24; background: #451a03; color: #fcd34d; }
+  .dvr-card-toggle-btn.dvr-btn-selected { background: #451a03; border-color: #f59e0b; color: #fcd34d; }
+}
+
+/* External links */
+.dvr-card-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dvr-card-link {
+  font-size: 11px;
+  color: #3b82f6;
+  text-decoration: none;
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid #dbeafe;
+  transition: all 0.1s;
+}
+
+.dvr-card-link:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dvr-card-link { color: #60a5fa; border-color: #1e3a5f; }
+  .dvr-card-link:hover { background: #1e3a5f; }
+}
